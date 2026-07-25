@@ -1,0 +1,44 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: routing-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+integration:
+  kafka:
+    topic:
+      transformed-records: transformed-records-topic
+      audit-events: audit-events-topic
+
+# Downstream delivery targets per mapping profile.
+# Add one entry per partner/mapping-profile; "default" is the fallback.
+routing:
+  targets:
+    default: http://mock-downstream-api:9000/api/receive
+    partnerA-claims-v1: http://mock-downstream-api:9000/api/claims
+
+resilience4j:
+  retry:
+    instances:
+      downstreamDelivery:
+        max-attempts: 4
+        wait-duration: 2s
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.reactive.function.client.WebClientResponseException
+          - java.util.concurrent.TimeoutException
+          - java.io.IOException
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

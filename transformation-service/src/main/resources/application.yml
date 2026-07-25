@@ -1,0 +1,31 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: transformation-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/integration_engine}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+integration:
+  kafka:
+    topic:
+      raw-payloads: raw-payloads-topic
+      transformed-records: transformed-records-topic
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

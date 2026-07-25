@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Generic Integration Engine",
+    "description": "Endpoints for ingestion, mapping profiles, error queue, routing, and audit dashboard.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Mapping Profile",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8082/api/v1/mapping-profiles", "host": ["localhost"], "port": "8082", "path": ["api", "v1", "mapping-profiles"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profileName\": \"partnerA-claims-v1\",\n  \"sourceFormat\": \"CSV\",\n  \"targetFormat\": \"JSON\",\n  \"fieldMappingJson\": \"{\\\"PolicyNo\\\":\\\"policy_number\\\",\\\"CustomerName\\\":\\\"customer.full_name\\\",\\\"DOB\\\":\\\"customer.date_of_birth\\\",\\\"ClaimAmount\\\":\\\"claim.amount\\\"}\",\n  \"validationRulesJson\": \"{\\\"policy_number\\\":\\\"required|regex:^POL-[0-9]{6}$\\\",\\\"customer.date_of_birth\\\":\\\"required|date\\\",\\\"claim.amount\\\":\\\"required|numeric\\\"}\",\n  \"active\": true,\n  \"description\": \"Partner A CSV claims intake mapping\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. List Mapping Profiles",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/v1/mapping-profiles", "host": ["localhost"], "port": "8082", "path": ["api", "v1", "mapping-profiles"] }
+      }
+    },
+    {
+      "name": "3. Ingest File (multipart/form-data)",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8081/api/v1/ingest/file?format=CSV&sourceSystem=PARTNER_A&mappingProfile=partnerA-claims-v1",
+          "host": ["localhost"], "port": "8081", "path": ["api", "v1", "ingest", "file"],
+          "query": [
+            { "key": "format", "value": "CSV" },
+            { "key": "sourceSystem", "value": "PARTNER_A" },
+            { "key": "mappingProfile", "value": "partnerA-claims-v1" }
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "file", "type": "file", "src": "samples/sample-claim-valid.csv" }]
+        }
+      }
+    },
+    {
+      "name": "4. Ingest Raw Payload (text/plain body)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "text/plain" }],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/ingest/payload?format=JSON&sourceSystem=CLAIMS_PORTAL&mappingProfile=partnerA-claims-v1",
+          "host": ["localhost"], "port": "8081", "path": ["api", "v1", "ingest", "payload"],
+          "query": [
+            { "key": "format", "value": "JSON" },
+            { "key": "sourceSystem", "value": "CLAIMS_PORTAL" },
+            { "key": "mappingProfile", "value": "partnerA-claims-v1" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"PolicyNo\":\"POL-778899\",\"CustomerName\":\"Alex Carter\",\"DOB\":\"1992-03-21\",\"ClaimAmount\":\"3100.75\"}"
+        }
+      }
+    },
+    {
+      "name": "5. View Error Queue (pending failures)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/v1/error-queue", "host": ["localhost"], "port": "8082", "path": ["api", "v1", "error-queue"] }
+      }
+    },
+    {
+      "name": "6. Retry Failed Record",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "http://localhost:8082/api/v1/error-queue/{{recordId}}/retry", "host": ["localhost"], "port": "8082", "path": ["api", "v1", "error-queue", "{{recordId}}", "retry"] }
+      }
+    },
+    {
+      "name": "7. View Routing Targets",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8083/api/v1/routing/targets", "host": ["localhost"], "port": "8083", "path": ["api", "v1", "routing", "targets"] }
+      }
+    },
+    {
+      "name": "8. Audit Summary (dashboard stats)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8084/api/v1/audit/summary", "host": ["localhost"], "port": "8084", "path": ["api", "v1", "audit", "summary"] }
+      }
+    },
+    {
+      "name": "9. All Audit Logs",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8084/api/v1/audit/logs", "host": ["localhost"], "port": "8084", "path": ["api", "v1", "audit", "logs"] }
+      }
+    },
+    {
+      "name": "10. Audit Logs for a Specific Record",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8084/api/v1/audit/logs/record/{{recordId}}", "host": ["localhost"], "port": "8084", "path": ["api", "v1", "audit", "logs", "record", "{{recordId}}"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "recordId", "value": "" }
+  ]
+}

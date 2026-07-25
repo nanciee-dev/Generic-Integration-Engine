@@ -1,0 +1,195 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1117;
+  color: #e6e6e6;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.subtitle {
+  color: #9aa0ac;
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+
+.banner.error {
+  background: #3a1d1d;
+  border: 1px solid #7a3b3b;
+  color: #ffb3b3;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: #1a1d27;
+  border: 1px solid #2a2e3a;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #9aa0ac;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.card-delivered .card-value { color: #4ade80; }
+.card-failed .card-value { color: #f87171; }
+.card-transformed .card-value { color: #60a5fa; }
+.card-received .card-value { color: #facc15; }
+.card-skipped_duplicate .card-value { color: #a78bfa; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+}
+
+.upload-form {
+  background: #1a1d27;
+  border: 1px solid #2a2e3a;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.upload-form h3 {
+  margin-top: 0;
+}
+
+.form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row label {
+  font-size: 12px;
+  color: #9aa0ac;
+}
+
+.form-row input,
+.form-row select {
+  background: #0f1117;
+  border: 1px solid #2a2e3a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e6e6e6;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #4f7cff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message {
+  margin-top: 10px;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.message.success {
+  background: #16321f;
+  color: #86efac;
+}
+
+.message.error {
+  background: #3a1d1d;
+  color: #ffb3b3;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1d27;
+  border: 1px solid #2a2e3a;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.logs-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #21252f;
+  color: #9aa0ac;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logs-table td {
+  padding: 10px 12px;
+  border-top: 1px solid #2a2e3a;
+}
+
+.logs-table .empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px;
+}
+
+.detail {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-delivered { background: #16321f; color: #4ade80; }
+.badge-failed { background: #3a1d1d; color: #f87171; }
+.badge-transformed { background: #1a2a42; color: #60a5fa; }
+.badge-received { background: #332b0f; color: #facc15; }
+.badge-skipped_duplicate { background: #2a1f42; color: #a78bfa; }

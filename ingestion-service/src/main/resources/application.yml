@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ingestion-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+integration:
+  kafka:
+    topic:
+      raw-payloads: raw-payloads-topic
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
